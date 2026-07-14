@@ -1,0 +1,30 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Build / Maven / Gradle
+target/
+build/
+out/
+*.gradle
+.mvn/
+gradlew*
+mvnw*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.eclipse/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
