@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="sttdp5AgTPzRxdh-eh72">
+    <mxGraphModel dx="972" dy="725" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Aircraft" vertex="1">
+          <mxGeometry height="160" width="160" x="470" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-2" parent="kaN3JOTBK-GF0gu7HEql-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;- model: String&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;- registrationNumber: String&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;- altitude: double&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;- speed: double&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="160" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-3" parent="kaN3JOTBK-GF0gu7HEql-1" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="160" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-4" parent="kaN3JOTBK-GF0gu7HEql-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;fontStyle=0;" value="&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ takeOff(): void&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ land(): void&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ getStatus(): String&lt;/span&gt;" vertex="1">
+          <mxGeometry height="52" width="160" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-5" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=10;" target="kaN3JOTBK-GF0gu7HEql-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-6" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Airplane" vertex="1">
+          <mxGeometry height="130" width="200" x="730" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-7" parent="kaN3JOTBK-GF0gu7HEql-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;div&gt;- fuelLevel: double&lt;/div&gt;&lt;div&gt;- currentStatus: String&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="44" width="200" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-8" parent="kaN3JOTBK-GF0gu7HEql-6" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-9" parent="kaN3JOTBK-GF0gu7HEql-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;fontStyle=0;" value="&lt;div&gt;+ refuel(double amount): void&lt;/div&gt;&lt;div&gt;+ fly(): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="200" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-10" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Pilot" vertex="1">
+          <mxGeometry height="130" width="200" x="1000" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-11" parent="kaN3JOTBK-GF0gu7HEql-10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- name: String&lt;/div&gt;&lt;div&gt;- licenseNumber: String&lt;/div&gt;" vertex="1">
+          <mxGeometry height="44" width="200" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-12" parent="kaN3JOTBK-GF0gu7HEql-10" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-13" parent="kaN3JOTBK-GF0gu7HEql-10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;fontStyle=0;" value="&lt;div&gt;+ getExperience(): int&lt;/div&gt;&lt;div&gt;+ assignPlane(Airplane plane): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="200" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-14" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;" target="kaN3JOTBK-GF0gu7HEql-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-15" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Flight" vertex="1">
+          <mxGeometry height="170" width="170" x="640" y="607" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-16" parent="kaN3JOTBK-GF0gu7HEql-15" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- flightNumber: String&lt;/div&gt;&lt;div&gt;- departureAirport: String&lt;/div&gt;&lt;div&gt;- arrivalAirport: String&lt;/div&gt;&lt;div&gt;- airplane: Airplane&lt;/div&gt;&lt;div&gt;- pilot: Pilot&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-17" parent="kaN3JOTBK-GF0gu7HEql-15" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="170" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-18" parent="kaN3JOTBK-GF0gu7HEql-15" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;fontStyle=0;" value="&lt;div&gt;+ startFlight(): void&lt;/div&gt;&lt;div&gt;+ endFlight(): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="170" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-19" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;endArrow=open;endFill=0;endSize=10;" target="kaN3JOTBK-GF0gu7HEql-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-20" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="FlightController" vertex="1">
+          <mxGeometry height="110" width="240" x="605" y="877" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-21" parent="kaN3JOTBK-GF0gu7HEql-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- name: String" vertex="1">
+          <mxGeometry height="24" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-22" parent="kaN3JOTBK-GF0gu7HEql-20" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-23" parent="kaN3JOTBK-GF0gu7HEql-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;fontStyle=0;" value="&lt;div&gt;+ approveTakeoff(Flight flight): boolean&lt;/div&gt;&lt;div&gt;+ monitorFlight(Flight flight): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="240" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-24" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;" target="kaN3JOTBK-GF0gu7HEql-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

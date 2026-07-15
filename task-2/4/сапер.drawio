@@ -1,0 +1,142 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="sttdp5AgTPzRxdh-eh72">
+    <mxGraphModel dx="2744" dy="1450" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-85" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;&lt;b&gt;IGame&lt;/b&gt;&lt;hr&gt;+ start(): void&lt;br&gt;+ pause(): void&lt;br&gt;+ restart(): void&lt;br&gt;+ isGameOver(): boolean" vertex="1">
+          <mxGeometry height="150" width="220" x="119" y="451" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-86" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#fff2cc;strokeColor=#d6b656;" value="«enumeration»&lt;br&gt;&lt;b&gt;GameState&lt;/b&gt;&lt;hr&gt;READY&lt;br&gt;PLAYING&lt;br&gt;WON&lt;br&gt;LOST" vertex="1">
+          <mxGeometry height="140" width="220" x="372" y="496" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-87" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;Difficulty&lt;/b&gt;&lt;hr&gt;- name: String&lt;br&gt;- rows: int&lt;br&gt;- cols: int&lt;br&gt;- mineCount: int&lt;hr&gt;+ getName(): String&lt;br&gt;+ getMineCount(): int" vertex="1">
+          <mxGeometry height="180" width="220" x="1141" y="564" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-88" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;&lt;b&gt;IRenderer&lt;/b&gt;&lt;hr&gt;+ render(board: Board): void" vertex="1">
+          <mxGeometry height="100" width="220" x="1208" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-89" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;Player&lt;/b&gt;&lt;hr&gt;- name: String&lt;br&gt;- bestTimes: Map&amp;lt;Difficulty, Integer&amp;gt;&lt;hr&gt;+ recordTime(difficulty: Difficulty, time: int): void" vertex="1">
+          <mxGeometry height="166" width="220" x="1316" y="759" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-90" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;&lt;i&gt;AbstractGame&lt;/i&gt;&lt;/b&gt;&lt;hr&gt;# state: GameState&lt;br&gt;# timer: Timer&lt;hr&gt;+ start(): void&lt;br&gt;+ pause(): void&lt;br&gt;+ restart(): void&lt;br&gt;+ &lt;i&gt;isGameOver(): boolean&lt;/i&gt;" vertex="1">
+          <mxGeometry height="180" width="220" x="192" y="733" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-91" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;GameFactory&lt;/b&gt;&lt;hr&gt;+ createGame(difficulty: Difficulty): MinesweeperGame" vertex="1">
+          <mxGeometry height="90" width="220" x="611" y="553" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-92" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;Timer&lt;/b&gt;&lt;hr&gt;- elapsedSeconds: int&lt;br&gt;- running: boolean&lt;hr&gt;+ start(): void&lt;br&gt;+ stop(): void&lt;br&gt;+ reset(): void" vertex="1">
+          <mxGeometry height="160" width="220" x="1007" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-93" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;ConsoleRenderer&lt;/b&gt;&lt;hr&gt;+ render(board: Board): void" vertex="1">
+          <mxGeometry height="90" width="220" x="916" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-94" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;ScoreBoard&lt;/b&gt;&lt;hr&gt;- records: List&amp;lt;Player&amp;gt;&lt;hr&gt;+ addRecord(player: Player): void&lt;br&gt;+ getTopScores(difficulty: Difficulty): List&amp;lt;Player&amp;gt;" vertex="1">
+          <mxGeometry height="130" width="220" x="1316" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-95" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;MinesweeperGame&lt;/b&gt;&lt;hr&gt;- board: Board&lt;br&gt;- difficulty: Difficulty&lt;br&gt;- mineCount: int&lt;br&gt;- flagsUsed: int&lt;hr&gt;+ initBoard(): void&lt;br&gt;+ revealCell(row: int, col: int): void&lt;br&gt;+ flagCell(row: int, col: int): void&lt;br&gt;+ checkWin(): boolean" vertex="1">
+          <mxGeometry height="210" width="240" x="597" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-96" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;Board&lt;/b&gt;&lt;hr&gt;- rows: int&lt;br&gt;- cols: int&lt;br&gt;- cells: Cell[][]&lt;hr&gt;+ getCell(row: int, col: int): Cell&lt;br&gt;+ revealAdjacent(row: int, col: int): void&lt;br&gt;+ countAdjacentMines(row: int, col: int): int" vertex="1">
+          <mxGeometry height="229" width="220" x="585" y="1045" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-97" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;&lt;i&gt;Cell&lt;/i&gt;&lt;/b&gt;&lt;hr&gt;# row: int&lt;br&gt;# col: int&lt;br&gt;# isRevealed: boolean&lt;br&gt;# isFlagged: boolean&lt;hr&gt;+ &lt;i&gt;reveal(): void&lt;/i&gt;&lt;br&gt;+ toggleFlag(): void" vertex="1">
+          <mxGeometry height="180" width="220" x="910" y="1012" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-98" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;GuiRenderer&lt;/b&gt;&lt;hr&gt;- canvas: Canvas&lt;hr&gt;+ render(board: Board): void" vertex="1">
+          <mxGeometry height="110" width="220" x="1473" y="353" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-99" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;InputHandler&lt;/b&gt;&lt;hr&gt;- renderer: IRenderer&lt;br&gt;- game: MinesweeperGame&lt;hr&gt;+ handleLeftClick(x: int, y: int): void&lt;br&gt;+ handleRightClick(x: int, y: int): void" vertex="1">
+          <mxGeometry height="179" width="220" x="910" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-100" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;EmptyCell&lt;/b&gt;&lt;hr&gt;+ reveal(): void" vertex="1">
+          <mxGeometry height="90" width="220" x="755" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-101" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;NumberCell&lt;/b&gt;&lt;hr&gt;- adjacentMines: int&lt;hr&gt;+ reveal(): void" vertex="1">
+          <mxGeometry height="110" width="220" x="1001" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-102" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=14;fillColor=#ffffff;strokeColor=#000000;" value="&lt;b&gt;MineCell&lt;/b&gt;&lt;hr&gt;+ reveal(): void" vertex="1">
+          <mxGeometry height="90" width="220" x="1239" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-103" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-90" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-85">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-104" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-93" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-88">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-105" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-98" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;dashed=1;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-88">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-106" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-95" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-90">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-107" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-100" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;exitX=0.5;exitY=0;entryX=0.2;entryY=1;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-97">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-108" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-101" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-97">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1117" y="1288" />
+              <mxPoint x="1020" y="1288" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-109" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-102" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;exitX=0.5;exitY=0;entryX=0.8;entryY=1;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-97">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-110" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-90" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-92" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="242" y="970" />
+              <mxPoint x="1117" y="970" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-111" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-95" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-96" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-112" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-96" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-97" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-113" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-95" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;entryX=0;entryY=0.5;fontSize=16;" target="kaN3JOTBK-GF0gu7HEql-87" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="989" y="869" />
+              <mxPoint x="989" y="654" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-114" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-99" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;fontSize=14;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="kaN3JOTBK-GF0gu7HEql-88" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-115" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-94" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-89" value="0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-116" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-90" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;exitX=0.75;exitY=0;entryX=0;entryY=0.5;fontSize=14;exitDx=0;exitDy=0;" target="kaN3JOTBK-GF0gu7HEql-86" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-117" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-99" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;exitX=0;exitY=0.7;entryX=1;entryY=0.5;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-95" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-118" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-89" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-87">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1449" y="629" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-119" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-91" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1;entryX=0.3;entryY=0;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-95">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kaN3JOTBK-GF0gu7HEql-120" edge="1" parent="1" source="kaN3JOTBK-GF0gu7HEql-91" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;fontSize=14;" target="kaN3JOTBK-GF0gu7HEql-87">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="909" y="595" />
+              <mxPoint x="909" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
