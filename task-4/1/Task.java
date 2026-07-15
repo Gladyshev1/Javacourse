@@ -92,5 +92,6 @@ public class Task {
 
         System.out.println();
         hotel.printRoomDetails(102);
+
     }
 }
