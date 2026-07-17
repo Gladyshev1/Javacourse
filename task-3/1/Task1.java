@@ -1,7 +1,6 @@
 public class Task1 {
     public static void main(String[] args) {
-        int number = 100 + (new java.util.Random()).nextInt(900); // трёхзначное число: 100-999
-
+        int number = 100 + (new java.util.Random()).nextInt(900);
         int firstDigit = number / 100;
         int secondDigit = (number / 10) % 10;
         int thirdDigit = number % 10;
