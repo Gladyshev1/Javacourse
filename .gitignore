@@ -1,10 +1,10 @@
 # Java
 #*.class
-#*.jar
+*.jar
 *.war
 *.ear
 *.log
-*.zip
+
 # Build / Maven / Gradle
 target/
 build/
