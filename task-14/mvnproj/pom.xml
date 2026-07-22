@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ru.hotelmvc</groupId>
+    <artifactId>hotelmvc-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>Электронный администратор гостиницы (родительский модуль)</name>
+    <description>
+        Родительский (реактор) модуль проекта "Электронный администратор гостиницы".
+        Объединяет библиотечный модуль reflectkit (DI-контейнер и автоконфигурирование
+        по аннотациям) и модуль приложения hotel-app (консольное MVC-приложение).
+    </description>
+
+    <modules>
+        <module>reflectkit</module>
+        <module>hotel-app</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+
+        <log4j.version>2.23.1</log4j.version>
+        <postgresql.version>42.7.4</postgresql.version>
+        <hibernate.version>6.6.4.Final</hibernate.version>
+        <spring.version>6.1.14</spring.version>
+
+        <!-- Каталог с общими для всех модулей файлами конфигурации Checkstyle. -->
+        <checkstyle.config.dir>${maven.multiModuleProjectDirectory}/checkstyle</checkstyle.config.dir>
+        <checkstyle.plugin.version>3.3.1</checkstyle.plugin.version>
+        <checkstyle.version>10.20.2</checkstyle.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Собственный библиотечный модуль -->
+            <dependency>
+                <groupId>ru.hotelmvc</groupId>
+                <artifactId>reflectkit</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- Логирование: Log4j2 -->
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-api</artifactId>
+                <version>${log4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-core</artifactId>
+                <version>${log4j.version}</version>
+            </dependency>
+
+            <!-- Драйвер PostgreSQL для JDBC-слоя -->
+            <dependency>
+                <groupId>org.postgresql</groupId>
+                <artifactId>postgresql</artifactId>
+                <version>${postgresql.version}</version>
+            </dependency>
+
+            <!-- JPA (Jakarta Persistence API) + Hibernate ORM - реализация задания "JPA и Hibernate" -->
+            <dependency>
+                <groupId>org.hibernate.orm</groupId>
+                <artifactId>hibernate-core</artifactId>
+                <version>${hibernate.version}</version>
+            </dependency>
+
+            <!--
+                Spring Core (задание "Spring Core"): DI-контейнер приложения (composition root,
+                см. hotel.config.SpringConfig) полностью реализован через spring-context вместо
+                собственного reflectkit.di.DIContainer.
+            -->
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                    <configuration>
+                        <release>17</release>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.1</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <plugins>
+            <!--
+                Задание 3: проверка стиля оформления кода.
+                Плагин привязан к фазе "verify" (выполняется командой mvn verify
+                или любой более поздней фазой, например mvn install) и запускается
+                для всех модулей реактора (наследуется из родительского POM).
+                Конфигурация стиля (checkstyle.xml) и файл подавлений (suppressions.xml)
+                берутся из общего каталога /checkstyle в корне проекта.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>${checkstyle.plugin.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>com.puppycrawl.tools</groupId>
+                        <artifactId>checkstyle</artifactId>
+                        <version>${checkstyle.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <configLocation>${checkstyle.config.dir}/checkstyle.xml</configLocation>
+                    <!--
+                        checkstyle.xml ссылается на suppressions.xml через свойство
+                        ${checkstyle.config.path} (см. модуль SuppressionFilter внутри
+                        checkstyle.xml) - передаём его значение сюда.
+                    -->
+                    <propertyExpansion>checkstyle.config.path=${checkstyle.config.dir}</propertyExpansion>
+                    <encoding>UTF-8</encoding>
+                    <consoleOutput>true</consoleOutput>
+                    <violationSeverity>error</violationSeverity>
+                    <failOnViolation>true</failOnViolation>
+                    <failsOnError>true</failsOnError>
+                    <includeTestSourceDirectory>false</includeTestSourceDirectory>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>checkstyle-check</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
