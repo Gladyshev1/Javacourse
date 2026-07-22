@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ru.hotelmvc</groupId>
+        <artifactId>hotelmvc-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>hotel-app</artifactId>
+    <packaging>jar</packaging>
+
+    <name>hotel-app</name>
+    <description>
+        Консольное MVC-приложение "Электронный администратор гостиницы".
+        Использует Spring Framework (spring-context) как DI-контейнер (composition root -
+        см. hotel.config.SpringConfig) и логирование через Log4j2. Точка входа: hotel.Main (консольный UI);
+        также присутствует демонстрационная точка входа hotel.JdbcDemoMain
+        для проверки JDBC/DAO-слоя и hotel.JpaDemoMain для проверки
+        JPA/Hibernate-слоя (обе требуют PostgreSQL, см. каталог db/).
+    </description>
+
+    <properties>
+        <!-- Главный класс приложения, используется maven-jar-plugin и maven-shade-plugin ниже. -->
+        <main.class>hotel.Main</main.class>
+    </properties>
+
+    <dependencies>
+        <!--
+            Spring Core: DI-контейнер приложения (composition root - см. hotel.config.SpringConfig)
+            реализован через spring-context вместо собственного reflectkit.di.DIContainer.
+        -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+        </dependency>
+
+        <!-- Задание 2: логирование через Log4j2 -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+        </dependency>
+
+        <!-- JDBC-драйвер PostgreSQL (используется DAO-слоем, hotel.db.*) -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+        </dependency>
+
+        <!--
+            Задание "Версионирование БД": Flyway применяет миграции из
+            src/main/resources/db/migration автоматически при старте приложения
+            (см. hotel.config.FlywayMigrationRunner, вызывается из Main.main()).
+        -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
+        <!--
+            JPA/Hibernate: альтернативная (наряду с чистым JDBC-слоем hotel.dao.impl.*Jdbc*)
+            реализация DAO-слоя поверх Hibernate ORM (hotel.dao.impl.*Jpa*, hotel.entity.*, hotel.jpa.*).
+            Артефакт hibernate-core тянет за собой jakarta.persistence-api транзитивно.
+        -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>hotel-app</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>${main.class}</mainClass>
+                            <addClasspath>true</addClasspath>
+                            <classpathPrefix>lib/</classpathPrefix>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+
+            <!--
+                Собирает исполняемый "толстый" jar (hotel-app-executable.jar) со всеми
+                зависимостями (Log4j2, PostgreSQL JDBC, spring-context) внутри - его можно
+                запускать одной командой:  java -jar hotel-app-executable.jar
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.3</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <shadedArtifactAttached>true</shadedArtifactAttached>
+                            <shadedClassifierName>executable</shadedClassifierName>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>${main.class}</mainClass>
+                                </transformer>
+                                <!-- Log4j2 плагин (если нужно) -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

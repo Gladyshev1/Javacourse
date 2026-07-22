@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Конфигурация persistence unit-а для JPA/Hibernate-слоя приложения
+    "Электронный администратор гостиницы" (пакеты hotel.entity, hotel.jpa,
+    JPA-реализации в hotel.dao.impl.*JpaImpl).
+
+    Схема базы данных создаётся автоматически миграциями Flyway
+    (см. src/main/resources/db/migration и hotel.config.FlywayMigrationRunner,
+    вызывается из Main.main() перед стартом Spring-контекста), поэтому
+    hbm2ddl.auto = validate: Hibernate только проверяет соответствие сущностей
+    уже существующим таблицам и не пытается изменять схему самостоятельно.
+
+    Настройки подключения к БД совпадают с db.properties (используемым
+    JDBC-слоем hotel.db.ConnectionManager), чтобы оба слоя работали
+    с одной и той же базой данных hotel_db.
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="hotelPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>hotel.entity.RoomEntity</class>
+        <class>hotel.entity.ServiceEntity</class>
+        <class>hotel.entity.StayEntity</class>
+        <class>hotel.entity.ServiceUsageEntity</class>
+
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Подключение к PostgreSQL (см. также hotel-app/db.properties). -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/hotel_db"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="1234"/>
+
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+
+            <!-- Схема уже создана скриптом db/ddl.sql - Hibernate её не меняет, только проверяет. -->
+            <property name="hibernate.hbm2ddl.auto" value="validate"/>
+
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Управление транзакциями и соединениями выполняется вручную
+                 (см. hotel.jpa.JpaTransactionManager), пул соединений не требуется
+                 для демонстрационного консольного приложения. -->
+            <property name="hibernate.connection.provider_disables_autocommit" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>
